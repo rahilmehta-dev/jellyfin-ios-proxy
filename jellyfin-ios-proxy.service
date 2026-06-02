@@ -1,0 +1,17 @@
+[Unit]
+Description=Jellyfin iOS 6 Proxy
+After=network.target
+
+[Service]
+Type=simple
+User=rahil
+WorkingDirectory=/home/rahil/jellyfin-ios-proxy
+Environment=JELLYFIN_URL=http://localhost:8096
+Environment=JELLYFIN_API_KEY=558ea5c249a14643b575f8949a08ee9d
+Environment=JELLYFIN_USER_ID=ba686ec3f357447489e61bc9521b43d7
+ExecStart=/usr/bin/gunicorn -w 8 -b 0.0.0.0:6969 --timeout 120 app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
